@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta.title">Yoctan Yédé — Développeur Fullstack</title>
+<meta name="description" id="meta-description" data-i18n="meta.description" content="Portfolio de Kadja Jean-Fabien Yoctan Yédé, développeur fullstack et passionné d'intelligence artificielle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav">
+  <a href="#top" class="nav-mark">YY</a>
+  <nav class="nav-links">
+    <a href="#about" data-i18n="nav.about">À propos</a>
+    <a href="#skills" data-i18n="nav.skills">Compétences</a>
+    <a href="#projects" data-i18n="nav.projects">Projets</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <a href="assets/cv-fr.pdf" class="nav-cv cv-link" download data-i18n="nav.cv">CV ↓</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero-graph" aria-hidden="true">
+      <svg id="node-graph" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"></svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow" data-i18n="hero.eyebrow">// développeur fullstack — passionné d'IA</p>
+      <h1 class="hero-name">Kadja Jean-Fabien<br><span>Yoctan Yédé</span></h1>
+      <p class="hero-tagline" data-i18n="hero.tagline">
+        Je construis des systèmes qui relient un backend, une base de données,
+        un conteneur et — de plus en plus souvent — un modèle de langage.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.btnPrimary">Voir mes projets</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero.btnGhost">Me contacter</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="about.eyebrow">À propos</p>
+      <h2 data-i18n="about.title">Traduire un besoin en système qui tourne.</h2>
+    </div>
+    <div class="about-grid">
+      <p class="about-text" data-i18n="about.p1">
+        Je suis développeur fullstack, à l'aise aussi bien sur des interfaces web
+        que sur des architectures backend conteneurisées. Ce qui m'intéresse
+        rarement s'arrête à « faire fonctionner le code » — je cherche à comprendre
+        comment chaque brique communique avec les autres : une API avec sa base
+        de données, un service avec son cache, un conteneur avec son voisin.
+      </p>
+      <p class="about-text" data-i18n="about.p2">
+        Je travaille sur des projets personnels autant qu'avec des clients, en
+        jouant le rôle d'intermédiaire technique : écouter un besoin exprimé en
+        langage courant, et le traduire en architecture concrète. En ce moment,
+        l'intelligence artificielle occupe une place grandissante dans ma façon
+        de concevoir des outils — pas comme un gadget à ajouter, mais comme une
+        brique de plus dans le système.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section skills">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="skills.eyebrow">Compétences</p>
+      <h2 data-i18n="skills.title">La pile, de bas en haut.</h2>
+    </div>
+
+    <div class="skills-stack">
+
+      <div class="skill-row">
+        <span class="skill-label" data-i18n="skills.languages">Langages</span>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+          <span class="tag">HTML / CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <span class="skill-label">Backend</span>
+        <div class="skill-tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">Flask</span>
+          <span class="tag">SQLAlchemy</span>
+          <span class="tag">API REST</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <span class="skill-label" data-i18n="skills.data">Données &amp; cache</span>
+        <div class="skill-tags">
+          <span class="tag">SQLite</span>
+          <span class="tag">Redis</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <span class="skill-label" data-i18n="skills.infra">Infrastructure</span>
+        <div class="skill-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Docker Compose</span>
+          <span class="tag">Git / GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <span class="skill-label" data-i18n="skills.ai">IA &amp; automatisation</span>
+        <div class="skill-tags">
+          <span class="tag" data-i18n="skills.aiTag1">Intégration LLM</span>
+          <span class="tag" data-i18n="skills.aiTag2">Automatisation d'API tierces</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section projects">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="projects.eyebrow">Projets</p>
+      <h2 data-i18n="projects.title">Ce que j'ai construit.</h2>
+    </div>
+
+    <div class="project-list">
+
+      <article class="project-card">
+        <div class="project-info">
+          <h3>Insta Tracker</h3>
+          <p data-i18n="projects.insta.desc">
+            Outil personnel qui identifie les comptes Instagram suivis qui ne
+            suivent pas en retour, avec désabonnement en un clic depuis
+            l'interface. Le scraping passe par instagrapi, les résultats sont
+            stockés dans SQLite, et un cache Redis évite de retélécharger les
+            mêmes photos de profil à chaque visite.
+          </p>
+          <div class="project-tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Redis</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">instagrapi</span>
+          </div>
+        </div>
+        <a href="https://github.com/Yoctiiking" class="project-link" target="_blank" rel="noopener" data-i18n="projects.insta.link">
+          Code sur GitHub ↗
+        </a>
+      </article>
+
+      <article class="project-card project-card--pending">
+        <div class="project-info">
+          <h3 data-i18n="projects.pending.title">Projet cross-platform — à venir</h3>
+          <p data-i18n="projects.pending.desc">
+            Une application web et mobile avec synchronisation en temps réel
+            et fonctionnement hors-ligne, actuellement en phase de conception.
+            Cette section sera mise à jour dès le premier déploiement.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+      <h2 data-i18n="contact.title">Discutons de votre prochain projet.</h2>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:yedeyoctan@gmail.com" class="contact-link">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">yedeyoctan@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/kadja-jean-fabien-yoctan-y%C3%A9d%C3%A9-232498282/?locale=fr" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">Kadja Jean-Fabien Yoctan Yédé</span>
+      </a>
+      <a href="https://github.com/Yoctiiking" class="contact-link" target="_blank" rel="noopener">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">@Yoctiiking</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 Kadja Jean-Fabien Yoctan Yédé.</p>
+  <a href="assets/cv-fr.pdf" download class="cv-link" data-i18n="footer.cv">Télécharger le CV</a>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
