@@ -230,22 +230,34 @@ a {
   font-size: 0.95rem;
   padding: 0.85rem 1.6rem;
   border-radius: 8px;
-  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   display: inline-block;
+  animation: btn-float 5s ease-in-out infinite;
 }
 .btn-primary {
   background: var(--cyan);
   color: #06110F;
 }
-.btn-primary:hover { transform: translateY(-2px); }
+.btn-primary:hover {
+  box-shadow: 0 10px 24px -8px rgba(94, 234, 212, 0.55);
+}
 
 .btn-ghost {
   border: 1px solid var(--line-bright);
   color: var(--ink);
+  animation-delay: -2.6s; /* désynchronise le flottement des deux boutons */
 }
 .btn-ghost:hover {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+@keyframes btn-float {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(1px, -4px); }
+  50%  { transform: translate(-1px, -1px); }
+  75%  { transform: translate(-2px, -5px); }
+  100% { transform: translate(0, 0); }
 }
 
 .scroll-cue {

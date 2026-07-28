@@ -1,7 +1,9 @@
 // ---------------------------------------------------------------
 // Hero signature: a small network graph, nodes labeled with the
-// stack, connected by lines that occasionally pulse — a visual
-// metaphor for "fullstack + AI" (systems of connected parts).
+// stack, connected by lines — a visual metaphor for "fullstack + AI"
+// (systems of connected parts). Nodes idle-float slowly around their
+// base position, and flee the cursor only when it gets within a few
+// pixels of them, springing back once it moves away.
 // ---------------------------------------------------------------
 
 const NODE_LABELS = [
@@ -10,7 +12,8 @@ const NODE_LABELS = [
 ];
 
 // Fixed, hand-placed layout (not random) so the graph reads as a
-// deliberate diagram rather than scattered noise.
+// deliberate diagram rather than scattered noise. This stays the
+// "home" position each node drifts around and springs back to.
 const NODES = [
   { x: 90,  y: 90,  label: "Python" },
   { x: 260, y: 60,  label: "FastAPI" },
@@ -32,6 +35,16 @@ const EDGES = [
   [7,10], [8,9], [9,10], [8,11], [9,11]
 ];
 
+// Physics tuning, in SVG viewBox units (0..800 x 0..600).
+// REPEL_RADIUS is kept tight so nodes only react once the cursor is
+// nearly touching them, not from across the hero.
+const REPEL_RADIUS = 26;
+const REPEL_STRENGTH = 34;
+const SPRING_K = 0.03;
+const DAMPING = 0.9;
+const IDLE_AMPLITUDE = 7;
+const IDLE_SPEED = 0.00045;
+
 function buildGraph() {
   const svg = document.getElementById("node-graph");
   if (!svg) return;
@@ -39,8 +52,7 @@ function buildGraph() {
   const ns = "http://www.w3.org/2000/svg";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // edges first, so nodes render on top
-  EDGES.forEach(([a, b]) => {
+  const lineEls = EDGES.map(([a, b]) => {
     const n1 = NODES[a], n2 = NODES[b];
     const line = document.createElementNS(ns, "line");
     line.setAttribute("x1", n1.x);
@@ -50,9 +62,10 @@ function buildGraph() {
     line.setAttribute("stroke", "rgba(94, 234, 212, 0.18)");
     line.setAttribute("stroke-width", "1");
     svg.appendChild(line);
+    return { el: line, a, b };
   });
 
-  NODES.forEach((n, i) => {
+  const nodes = NODES.map((n, i) => {
     const dot = document.createElementNS(ns, "circle");
     dot.setAttribute("cx", n.x);
     dot.setAttribute("cy", n.y);
@@ -84,7 +97,79 @@ function buildGraph() {
         }
       );
     }
+
+    return {
+      circle: dot,
+      label,
+      bx: n.x,
+      by: n.y,
+      x: n.x,
+      y: n.y,
+      vx: 0,
+      vy: 0,
+      phase: Math.random() * Math.PI * 2,
+    };
   });
+
+  if (reduceMotion) return;
+
+  // Cursor position in SVG viewBox space, null when unknown/far away
+  let pointer = null;
+
+  function updatePointer(clientX, clientY) {
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    pointer = pt.matrixTransform(ctm.inverse());
+  }
+
+  window.addEventListener("pointermove", (e) => updatePointer(e.clientX, e.clientY));
+  window.addEventListener("pointerleave", () => { pointer = null; });
+
+  function tick(time) {
+    nodes.forEach((node) => {
+      // Idle floating target: a slow orbit around the home position
+      const idleX = node.bx + Math.cos(time * IDLE_SPEED + node.phase) * IDLE_AMPLITUDE;
+      const idleY = node.by + Math.sin(time * IDLE_SPEED * 1.3 + node.phase) * IDLE_AMPLITUDE;
+
+      let ax = (idleX - node.x) * SPRING_K;
+      let ay = (idleY - node.y) * SPRING_K;
+
+      if (pointer) {
+        const dx = node.x - pointer.x;
+        const dy = node.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        if (dist < REPEL_RADIUS) {
+          const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH;
+          ax += (dx / dist) * force;
+          ay += (dy / dist) * force;
+        }
+      }
+
+      node.vx = (node.vx + ax) * DAMPING;
+      node.vy = (node.vy + ay) * DAMPING;
+      node.x += node.vx;
+      node.y += node.vy;
+
+      node.circle.setAttribute("cx", node.x);
+      node.circle.setAttribute("cy", node.y);
+      node.label.setAttribute("x", node.x + 8);
+      node.label.setAttribute("y", node.y - 8);
+    });
+
+    lineEls.forEach(({ el, a, b }) => {
+      el.setAttribute("x1", nodes[a].x);
+      el.setAttribute("y1", nodes[a].y);
+      el.setAttribute("x2", nodes[b].x);
+      el.setAttribute("y2", nodes[b].y);
+    });
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
 }
 
 document.addEventListener("DOMContentLoaded", buildGraph);
