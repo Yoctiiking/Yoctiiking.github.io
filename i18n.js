@@ -28,6 +28,7 @@ const TRANSLATIONS = {
     "skills.eyebrow": "Compétences",
     "skills.title": "La pile, de bas en haut.",
     "skills.languages": "Langages",
+    "skills.frontend": "Front & mobile",
     "skills.data": "Données & cache",
     "skills.infra": "Infrastructure",
     "skills.ai": "IA & automatisation",
@@ -38,11 +39,14 @@ const TRANSLATIONS = {
     "projects.title": "Ce que j'ai construit.",
     "projects.insta.desc": "Outil personnel qui identifie les comptes Instagram suivis qui ne suivent pas en retour, avec désabonnement en un clic depuis l'interface. Le scraping passe par instagrapi, les résultats sont stockés dans SQLite, et un cache Redis évite de retélécharger les mêmes photos de profil à chaque visite.",
     "projects.insta.link": "Code sur GitHub ↗",
-    "projects.pending.title": "Projet cross-platform — à venir",
-    "projects.pending.desc": "Une application web et mobile avec synchronisation en temps réel et fonctionnement hors-ligne, actuellement en phase de conception. Cette section sera mise à jour dès le premier déploiement.",
+    "projects.status.wip": "En cours",
+    "projects.score.desc": "Plateforme de gestion de tournois sportifs et de livescore pour les ligues et compétitions amateurs en Côte d'Ivoire, pensée pour remplacer le duo WhatsApp + Excel. Organisateurs, participants et fans s'appuient sur une API Quarkus en architecture hexagonale (PostgreSQL, Liquibase, Redis, JWT), une console de pilotage web en Angular (PWA) et une application mobile Flutter de scores en direct.",
+    "projects.kashflo.desc": "Application de gestion de budget personnel sur le web et sur mobile : transactions, budgets, objectifs d'épargne, dépenses récurrentes et budgets partagés, avec statistiques, verrouillage par code PIN et export des données. Interface web bilingue FR/EN, authentification et données gérées par Firebase.",
+    "projects.picder.desc": "Application mobile qui réinvente le tri de galerie photo : swipe à droite pour garder, à gauche pour supprimer. Albums, annulation, GIFs animés, statistiques d'espace libéré et monétisation freemium via AdMob, avec une version Pro (sans pub, tri des vidéos, synchronisation cloud) en préparation. Un back-office Next.js / Firebase accompagne l'application.",
 
     "contact.eyebrow": "Contact",
     "contact.title": "Discutons de votre prochain projet.",
+    "contact.phone": "Téléphone",
 
     "footer.cv": "Télécharger le CV",
   },
@@ -70,6 +74,7 @@ const TRANSLATIONS = {
     "skills.eyebrow": "Skills",
     "skills.title": "The stack, bottom to top.",
     "skills.languages": "Languages",
+    "skills.frontend": "Frontend & mobile",
     "skills.data": "Data & cache",
     "skills.infra": "Infrastructure",
     "skills.ai": "AI & automation",
@@ -80,19 +85,22 @@ const TRANSLATIONS = {
     "projects.title": "What I've built.",
     "projects.insta.desc": "Personal tool that identifies followed Instagram accounts that don't follow back, with one-click unfollow from the interface. Scraping runs through instagrapi, results are stored in SQLite, and a Redis cache avoids re-downloading the same profile pictures on every visit.",
     "projects.insta.link": "Code on GitHub ↗",
-    "projects.pending.title": "Cross-platform project — coming soon",
-    "projects.pending.desc": "A web and mobile app with real-time sync and offline support, currently in the design phase. This section will be updated as soon as it first ships.",
+    "projects.status.wip": "In progress",
+    "projects.score.desc": "Sports tournament management and livescore platform for amateur leagues and competitions in Côte d'Ivoire, built to replace the WhatsApp + Excel routine. Organizers, participants and fans are served by a Quarkus API with a hexagonal architecture (PostgreSQL, Liquibase, Redis, JWT), an Angular web control console (PWA) and a Flutter mobile app for live scores.",
+    "projects.kashflo.desc": "Personal budgeting app on web and mobile: transactions, budgets, savings goals, recurring expenses and shared budgets, with statistics, PIN lock and data export. Bilingual FR/EN web interface, with authentication and data handled by Firebase.",
+    "projects.picder.desc": "Mobile app that reinvents photo gallery cleanup: swipe right to keep, left to delete. Albums, undo, animated GIFs, freed-space statistics and freemium monetization through AdMob, with a Pro version (ad-free, video sorting, cloud sync) in the works. A Next.js / Firebase back office supports the app.",
 
     "contact.eyebrow": "Contact",
     "contact.title": "Let's talk about your next project.",
+    "contact.phone": "Phone",
 
     "footer.cv": "Download CV",
   },
 };
 
 const CV_PATHS = {
-  fr: "assets/cv-fr.pdf",
-  en: "assets/cv-en.pdf",
+  fr: "assets/CV_YoctanYEDE_2026_FR.pdf",
+  en: "assets/CV_YoctanYEDE_2026_EN.pdf",
 };
 
 const SUPPORTED_LANGS = Object.keys(TRANSLATIONS);

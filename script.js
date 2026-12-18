@@ -173,3 +173,33 @@ function buildGraph() {
 }
 
 document.addEventListener("DOMContentLoaded", buildGraph);
+
+// ---------------------------------------------------------------
+// Menu mobile : le burger ouvre/ferme le panneau de liens (<= 720px).
+// ---------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector(".nav");
+  const toggle = document.querySelector(".nav-toggle");
+  if (!nav || !toggle) return;
+
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+
+  // Choisir une section referme le menu
+  nav.querySelectorAll(".nav-links a").forEach((a) =>
+    a.addEventListener("click", () => setOpen(false))
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  // Repasser en affichage large ne doit pas laisser le menu "ouvert"
+  window.matchMedia("(min-width: 721px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+});

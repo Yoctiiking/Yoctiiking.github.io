@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Yoctan Yédé — Développeur Fullstack</title>
 <meta name="description" id="meta-description" data-i18n="meta.description" content="Portfolio de Kadja Jean-Fabien Yoctan Yédé, développeur fullstack et passionné d'intelligence artificielle.">
+<meta name="theme-color" content="#090D14">
+
+<!-- Icônes d'onglet / écran d'accueil -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Aperçu de partage (LinkedIn, WhatsApp, Slack, X...). Les robots ne lisent
+     pas le JS : ces balises restent donc dans la langue par défaut (FR). -->
+<link rel="canonical" href="https://yoctiiking.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yoctan Yédé">
+<meta property="og:url" content="https://yoctiiking.github.io/">
+<meta property="og:title" content="Yoctan Yédé — Développeur Fullstack">
+<meta property="og:description" content="Portfolio de Kadja Jean-Fabien Yoctan Yédé, développeur fullstack et passionné d'intelligence artificielle.">
+<meta property="og:image" content="https://yoctiiking.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,7 +37,7 @@
 
 <header class="nav">
   <a href="#top" class="nav-mark">YY</a>
-  <nav class="nav-links">
+  <nav class="nav-links" id="nav-links">
     <a href="#about" data-i18n="nav.about">À propos</a>
     <a href="#skills" data-i18n="nav.skills">Compétences</a>
     <a href="#projects" data-i18n="nav.projects">Projets</a>
@@ -27,7 +48,10 @@
       <button type="button" class="lang-btn" data-lang="fr">FR</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
     </div>
-    <a href="assets/cv-fr.pdf" class="nav-cv cv-link" download data-i18n="nav.cv">CV ↓</a>
+    <a href="assets/CV_YoctanYEDE_2026_FR.pdf" class="nav-cv cv-link" download data-i18n="nav.cv">CV ↓</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -95,6 +119,9 @@
         <span class="skill-label" data-i18n="skills.languages">Langages</span>
         <div class="skill-tags">
           <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">Dart</span>
+          <span class="tag">TypeScript</span>
           <span class="tag">JavaScript</span>
           <span class="tag">SQL</span>
           <span class="tag">HTML / CSS</span>
@@ -104,6 +131,7 @@
       <div class="skill-row">
         <span class="skill-label">Backend</span>
         <div class="skill-tags">
+          <span class="tag">Quarkus</span>
           <span class="tag">FastAPI</span>
           <span class="tag">Flask</span>
           <span class="tag">SQLAlchemy</span>
@@ -112,11 +140,22 @@
       </div>
 
       <div class="skill-row">
+        <span class="skill-label" data-i18n="skills.frontend">Front &amp; mobile</span>
+        <div class="skill-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Angular</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
         <span class="skill-label" data-i18n="skills.data">Données &amp; cache</span>
         <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
           <span class="tag">SQLite</span>
           <span class="tag">Redis</span>
-          <span class="tag">PostgreSQL</span>
+          <span class="tag">Firebase</span>
         </div>
       </div>
 
@@ -151,6 +190,81 @@
 
       <article class="project-card">
         <div class="project-info">
+          <div class="project-head">
+            <h3>1erscore</h3>
+            <span class="project-status" data-i18n="projects.status.wip">En cours</span>
+          </div>
+          <p data-i18n="projects.score.desc">
+            Plateforme de gestion de tournois sportifs et de livescore pour les
+            ligues et compétitions amateurs en Côte d'Ivoire, pensée pour
+            remplacer le duo WhatsApp + Excel. Organisateurs, participants et
+            fans s'appuient sur une API Quarkus en architecture hexagonale
+            (PostgreSQL, Liquibase, Redis, JWT), une console de pilotage web
+            en Angular (PWA) et une application mobile Flutter de scores en
+            direct.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Quarkus</span>
+            <span class="tag">Java 21</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Angular</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-head">
+            <h3>KashFlo</h3>
+            <span class="project-status" data-i18n="projects.status.wip">En cours</span>
+          </div>
+          <p data-i18n="projects.kashflo.desc">
+            Application de gestion de budget personnel sur le web et sur
+            mobile : transactions, budgets, objectifs d'épargne, dépenses
+            récurrentes et budgets partagés, avec statistiques, verrouillage
+            par code PIN et export des données. Interface web bilingue FR/EN,
+            authentification et données gérées par Firebase.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Tailwind CSS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-info">
+          <div class="project-head">
+            <h3>Picder</h3>
+            <span class="project-status" data-i18n="projects.status.wip">En cours</span>
+          </div>
+          <p data-i18n="projects.picder.desc">
+            Application mobile qui réinvente le tri de galerie photo : swipe à
+            droite pour garder, à gauche pour supprimer. Albums, annulation,
+            GIFs animés, statistiques d'espace libéré et monétisation
+            freemium via AdMob, avec une version Pro (sans pub, tri des
+            vidéos, synchronisation cloud) en préparation. Un back-office
+            Next.js / Firebase accompagne l'application.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">Provider</span>
+            <span class="tag">AdMob</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-info">
           <h3>Insta Tracker</h3>
           <p data-i18n="projects.insta.desc">
             Outil personnel qui identifie les comptes Instagram suivis qui ne
@@ -172,17 +286,6 @@
         </a>
       </article>
 
-      <article class="project-card project-card--pending">
-        <div class="project-info">
-          <h3 data-i18n="projects.pending.title">Projet cross-platform — à venir</h3>
-          <p data-i18n="projects.pending.desc">
-            Une application web et mobile avec synchronisation en temps réel
-            et fonctionnement hors-ligne, actuellement en phase de conception.
-            Cette section sera mise à jour dès le premier déploiement.
-          </p>
-        </div>
-      </article>
-
     </div>
   </section>
 
@@ -197,6 +300,10 @@
       <a href="mailto:yedeyoctan@gmail.com" class="contact-link">
         <span class="contact-label">Email</span>
         <span class="contact-value">yedeyoctan@gmail.com</span>
+      </a>
+      <a href="tel:+15816675459" class="contact-link">
+        <span class="contact-label" data-i18n="contact.phone">Téléphone</span>
+        <span class="contact-value">+1 (581) 667-5459</span>
       </a>
       <a href="https://www.linkedin.com/in/kadja-jean-fabien-yoctan-y%C3%A9d%C3%A9-232498282/?locale=fr" class="contact-link" target="_blank" rel="noopener">
         <span class="contact-label">LinkedIn</span>
@@ -213,7 +320,7 @@
 
 <footer class="footer">
   <p>© 2026 Kadja Jean-Fabien Yoctan Yédé.</p>
-  <a href="assets/cv-fr.pdf" download class="cv-link" data-i18n="footer.cv">Télécharger le CV</a>
+  <a href="assets/CV_YoctanYEDE_2026_FR.pdf" download class="cv-link" data-i18n="footer.cv">Télécharger le CV</a>
 </footer>
 
 <script src="i18n.js"></script>
