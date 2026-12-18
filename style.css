@@ -487,6 +487,25 @@ a {
   margin: 0.25rem 0 0;
   color: var(--ink-dim);
 }
+.tl-list {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+.tl-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-top: 0.35rem;
+}
+.tl-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+}
 .tl-desc {
   margin: 0.5rem 0 0;
   max-width: 44ch;
