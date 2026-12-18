@@ -489,6 +489,11 @@ a {
   gap: 0.5rem;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+}
 .project-link {
   font-family: var(--font-mono);
   font-size: 0.85rem;
