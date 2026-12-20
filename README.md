@@ -4,7 +4,7 @@ Site vitrine statique (HTML/CSS/JS vanilla), pensé pour GitHub Pages.
 
 ## Structure
 - `index.html` — contenu et structure
-- `style.css` — thème sombre (palette cyan/violet), typographies Sora / Inter / JetBrains Mono
+- `style.css` — thèmes sombre et clair (palette du logo : noirs chauds, ivoire, or `#C9A227`), typographies Sora / Inter / JetBrains Mono
 - `script.js` — génère le graphe de nœuds animé dans le hero
 - `i18n.js` — traductions FR/EN (dictionnaire + bascule de langue + choix du CV)
 - `assets/CV_YoctanYEDE_2026_FR.pdf` / `assets/CV_YoctanYEDE_2026_EN.pdf` — CV servis selon la langue active

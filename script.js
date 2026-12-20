@@ -59,8 +59,7 @@ function buildGraph() {
     line.setAttribute("y1", n1.y);
     line.setAttribute("x2", n2.x);
     line.setAttribute("y2", n2.y);
-    line.setAttribute("stroke", "rgba(94, 234, 212, 0.18)");
-    line.setAttribute("stroke-width", "1");
+    line.setAttribute("class", "g-edge");
     svg.appendChild(line);
     return { el: line, a, b };
   });
@@ -70,14 +69,14 @@ function buildGraph() {
     dot.setAttribute("cx", n.x);
     dot.setAttribute("cy", n.y);
     dot.setAttribute("r", "3.5");
-    dot.setAttribute("fill", i % 3 === 0 ? "#A78BFA" : "#5EEAD4");
+    dot.setAttribute("class", i % 3 === 0 ? "g-dot g-dot--b" : "g-dot g-dot--a");
     dot.setAttribute("opacity", "0.85");
     svg.appendChild(dot);
 
     const label = document.createElementNS(ns, "text");
     label.setAttribute("x", n.x + 8);
     label.setAttribute("y", n.y - 8);
-    label.setAttribute("fill", "rgba(231, 236, 246, 0.35)");
+    label.setAttribute("class", "g-label");
     label.setAttribute("font-family", "JetBrains Mono, monospace");
     label.setAttribute("font-size", "10");
     label.textContent = n.label;
@@ -202,4 +201,72 @@ document.addEventListener("DOMContentLoaded", () => {
   window.matchMedia("(min-width: 721px)").addEventListener("change", (e) => {
     if (e.matches) setOpen(false);
   });
+});
+
+// ---------------------------------------------------------------
+// Thème clair / sombre. Le thème initial est posé par le <script>
+// du <head> (avant l'affichage) ; ici on gère seulement le bouton.
+// ---------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
+  const toggle = document.querySelector(".theme-toggle");
+  const metaColor = document.getElementById("meta-theme-color");
+  const BAR_COLORS = { dark: "#0F0F0F", light: "#F7F5F0" };
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (metaColor) metaColor.setAttribute("content", BAR_COLORS[theme]);
+  }
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+});
+
+// ---------------------------------------------------------------
+// Navigation : surligne le lien de la section actuellement lue.
+// ---------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const links = new Map(
+    [...document.querySelectorAll(".nav-links a[href^='#']")].map((a) => [a.getAttribute("href").slice(1), a])
+  );
+  const sections = [...document.querySelectorAll("section[id]")];
+  if (!links.size || !("IntersectionObserver" in window)) return;
+
+  function setActive(id) {
+    links.forEach((a, key) => {
+      const on = key === id;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+
+  // Une section est "lue" quand elle traverse une fine bande au milieu de l'écran
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+  );
+  sections.forEach((s) => observer.observe(s));
+});
+
+// ---------------------------------------------------------------
+// Bouton "retour en haut" : visible après un peu de défilement.
+// ---------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("to-top");
+  if (!btn) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const update = () => btn.classList.toggle("is-visible", window.scrollY > 700);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+
+  btn.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
+  );
 });
